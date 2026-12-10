@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Last Seat</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='race.js') }}"></script>
+</head>
+<body>
+  <main>
+    <header>Last Seat</header>
+    <section aria-labelledby="event">
+      <div class="event">
+        <div>
+          <p class="caption">Sample event</p>
+          <h1 id="event">{{ name }}</h1>
+        </div>
+        <p class="inventory" aria-live="polite"><strong id="seats">{{ seats_left }}</strong> <span id="seat-label">{{ 'seat left' if seats_left == 1 else 'seats left' }}</span></p>
+      </div>
+      <div class="demo">
+        <p>Send two booking requests at once to see who gets the final seat.</p>
+        <div class="actions">
+          <button id="race">Run race</button>
+          <button id="book" class="secondary">Book one seat</button>
+          <button id="reset" class="secondary">Reset demo</button>
+        </div>
+        <ul id="results" aria-live="polite" aria-label="Booking outcomes"></ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+
+.last-seat-work/
+.env
+.env.*
+mysql-data/
